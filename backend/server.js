@@ -1,47 +1,65 @@
+// backend/server.js
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+// Importar conexión a la base de datos para verificar arranque
 const db = require('./config/db');
+
+// Importar rutas
 const authRoutes = require('./routes/authRoutes');
+const inmuebleRoutes = require('./routes/inmuebleRoutes');
+const catalogoRoutes = require('./routes/catalogoRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
+const usuarioRoutes = require('./routes/usuarioRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middlewares globales
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173', // Puerto estándar de Vite/React
+  credentials: true
+}));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Rutas de la API
-app.use('/api/auth', authRoutes);
-
-// Ruta de prueba para verificar conexión con la base de datos
-app.get('/api/health', async (req, res) => {
-  try {
-    const [rows] = await db.query(
-      'SELECT COUNT(*) AS total_tablas FROM information_schema.tables WHERE table_schema = ?',
-      [process.env.DB_NAME || 'vivienda_perfecta_db']
-    );
-    res.status(200).json({
-      success: true,
-      data: {
-        servidor: 'Activo',
-        base_datos: process.env.DB_NAME,
-        tablas_detectadas: rows[0].total_tablas
-      },
-      message: 'API Vivienda Perfecta conectada correctamente'
-    });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      success: false,
-      data: null,
-      message: 'Error al consultar la base de datos'
-    });
-  }
+// Ruta de prueba / salud del servidor
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: null,
+    message: 'API de Vivienda Perfecta funcionando correctamente'
+  });
 });
 
-// Encender servidor
+// Registro de rutas principales de la API
+app.use('/api/auth', authRoutes);
+app.use('/api/inmuebles', inmuebleRoutes);
+app.use('/api/catalogos', catalogoRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/usuarios', usuarioRoutes);
+
+// Manejo de rutas no encontradas (404)
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    data: null,
+    message: `Ruta no encontrada: ${req.originalUrl}`
+  });
+});
+
+// Manejo global de errores inesperados (500)
+app.use((err, req, res, next) => {
+  console.error('Error no controlado:', err.stack);
+  res.status(500).json({
+    success: false,
+    data: null,
+    message: 'Error interno del servidor'
+  });
+});
+
+// Iniciar servidor
 app.listen(PORT, () => {
-  console.log(` Servidor Backend corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
