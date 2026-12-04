@@ -58,3 +58,23 @@ Vivienda-Perfecta/
 │   └── ER(Vivienda-Perfecta).png  
 └── README.md
 ```
+
+
+## Requisitos previos
+
+Antes de instalar el proyecto debe tener:
+
+| Herramienta | Versión | Descarga |
+|---|---|---|
+| Node.js | 20.19 o superior (recomendado 22 LTS) | https://nodejs.org |
+| MySQL Server | 8.x | https://dev.mysql.com/downloads/ |
+| Git | Cualquier versión reciente | https://git-scm.com |
+| MySQL Workbench (opcional) | 8.x | https://dev.mysql.com/downloads/workbench/ |
+
+Para verificar que están instalados, ejecuta en la terminal:
+
+```bash
+node -v
+npm -v
+mysql --version
+```
