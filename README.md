@@ -12,3 +12,21 @@ Permite administrar los inmuebles (viviendas, locales comerciales y fincas) de l
 - Mariana Buitrago
 - Isabela Marín
 - Laura Sofía Quintero
+
+
+## Funcionalidades
+
+- **Inicio de sesión y registro:** Las contraseñas se guardan cifradas con bcrypt y, al ingresar, el sistema genera un token JWT que dura 8 horas. Incluye cierre de sesión
+- **Dashboard:** Muestra el total de inmuebles, clientes y visitas, además de gráficas de inmuebles por ciudad y por tipo
+- **Gestión de inmuebles (CRUD):** Permite listar, ver el detalle, crear, editar y eliminar inmuebles (viviendas, locales y fincas)
+- **Búsqueda y filtros:** Se pueden buscar inmuebles por código, dirección o descripción, y filtrar por tipo, estado, ciudad y precio máximo
+- **Confirmaciones con SweetAlert2:** Antes de crear, editar o eliminar, el sistema pide confirmación
+- **Permisos por rol:** Cada usuario puede hacer ciertas acciones según su rol (usuario, moderador o administrador)
+
+## Tecnologías
+
+| Capa | Tecnologías utilizadas |
+|---|---|
+| Frontend | React, Vite, TailwindCSS, React Router, Axios, SweetAlert2, Lucide React, Recharts |
+| Backend | Node.js, Express, bcrypt, jsonwebtoken, mysql2, cors, dotenv |
+| Base de datos | MySQL 8 |
