@@ -1,6 +1,6 @@
 # Vivienda Perfecta
 
-Sistema de gestión inmobiliaria
+Sistema de gestión inmobiliaria desarrollado como trabajo final de **Programación II (Cliente / Servidor)**
 
 Permite administrar los inmuebles (viviendas, locales comerciales y fincas) de la cadena de agencias inmobiliarias *Vivienda Perfecta*, organizados por ciudades y zonas, con inicio de sesión seguro y permisos según el rol del usuario
 
@@ -163,7 +163,7 @@ Conexión exitosa a MySQL (vivienda_perfecta_db)
 
 ### 4. Ejecutar el frontend
 
-En **otra terminal** (sin cerrar la del backend):
+En **otra terminal** (sin cerrar la del backend), ubicada en la carpeta principal del proyecto:
 
 ```bash
 cd frontend
@@ -245,3 +245,7 @@ La base de datos `vivienda_perfecta_db` tiene 18 tablas:
 | Actividad | visitas, reservas |
 | Seguridad | usuarios |
 
+
+## Uso de Inteligencia Artificial
+
+Durante la elaboración del proyecto se usaron herramientas de IA como apoyo
