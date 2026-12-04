@@ -194,3 +194,38 @@ Los datos de prueba no incluyen usuarios, así que hay que crear uno:
 | Gestionar usuarios | No | No | Sí |
 
 
+## Endpoints de la API
+
+URL base: `http://localhost:3001/api`
+
+Todas las rutas, excepto registro e inicio de sesión, necesitan el token en el encabezado: `Authorization: Bearer <token>`
+
+### Autenticación
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| POST | `/auth/register` | Público | Registrar un usuario |
+| POST | `/auth/login` | Público | Iniciar sesión y obtener el token |
+| GET | `/auth/perfil` | Con sesión | Ver los datos del usuario |
+
+### Inmuebles
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| GET | `/inmuebles` | Con sesión | Listar inmuebles (acepta filtros) |
+| GET | `/inmuebles/:id` | Con sesión | Ver el detalle de un inmueble |
+| POST | `/inmuebles` | Admin, Moderador | Crear un inmueble |
+| PUT | `/inmuebles/:id` | Admin, Moderador | Editar un inmueble |
+| DELETE | `/inmuebles/:id` | Admin | Eliminar un inmueble |
+
+### Otros
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| GET | `/dashboard/metricas` | Con sesión | Datos para las tarjetas y gráficas del dashboard |
+| GET | `/catalogos/municipios` | Con sesión | Lista de ciudades |
+| GET | `/catalogos/barrios` | Con sesión | Lista de zonas |
+| GET | `/catalogos/generales` | Con sesión | Tipos, estados, agencias y clientes para los formularios |
+| GET | `/usuarios` | Admin | Listar usuarios |
+| PUT | `/usuarios/:id/rol` | Admin | Cambiar el rol de un usuario |
+| DELETE | `/usuarios/:id` | Admin | Eliminar un usuario |
