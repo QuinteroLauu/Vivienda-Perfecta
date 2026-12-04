@@ -229,3 +229,19 @@ Todas las rutas, excepto registro e inicio de sesión, necesitan el token en el 
 | GET | `/usuarios` | Admin | Listar usuarios |
 | PUT | `/usuarios/:id/rol` | Admin | Cambiar el rol de un usuario |
 | DELETE | `/usuarios/:id` | Admin | Eliminar un usuario |
+
+
+## Modelo de datos
+
+![Diagrama entidad-relación](database/ER%28Vivienda-Perfecta%29.png)
+
+La base de datos `vivienda_perfecta_db` tiene 18 tablas:
+
+| Grupo | Tablas |
+|---|---|
+| Organización | ciudades, zonas, agencias, agentes, telefonos_agentes, facturacion_agentes |
+| Clientes | clientes, agencia_cliente, preferencias, preferencias_ciudades, preferencias_zonas |
+| Inmuebles | inmuebles, viviendas, locales, fincas |
+| Actividad | visitas, reservas |
+| Seguridad | usuarios |
+
