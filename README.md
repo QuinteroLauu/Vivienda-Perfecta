@@ -78,3 +78,34 @@ node -v
 npm -v
 mysql --version
 ```
+
+
+## Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/QuinteroLauu/Vivienda-Perfecta.git
+cd Vivienda-Perfecta
+```
+
+### 2. Crear la base de datos
+
+Primero se ejecuta `schema.sql` (crea la base de datos y las tablas) y después `seeds.sql` (inserta los datos de prueba).
+
+**Opción A: desde la terminal**
+
+```bash
+mysql -u root -p -e "source database/schema.sql"
+mysql -u root -p -e "source database/seeds.sql"
+```
+
+**Opción B: desde MySQL Workbench**
+
+1. Abrir el archivo `database/schema.sql` y ejecutarlo con el botón del rayo ⚡.
+2. Abrir el archivo `database/seeds.sql` y ejecutarlo de la misma forma.
+
+> **Nota:** si la base de datos ya existía y se quiere instalar de nuevo desde cero, primero se debe ejecutar:
+> ```sql
+> DROP DATABASE IF EXISTS vivienda_perfecta_db;
+> ```
