@@ -91,7 +91,7 @@ cd Vivienda-Perfecta
 
 ### 2. Crear la base de datos
 
-Primero se ejecuta `schema.sql` (crea la base de datos y las tablas) y después `seeds.sql` (inserta los datos de prueba).
+Primero se ejecuta `schema.sql` (crea la base de datos y las tablas) y después `seeds.sql` (inserta los datos de prueba)
 
 **Opción A: desde la terminal**
 
@@ -102,10 +102,83 @@ mysql -u root -p -e "source database/seeds.sql"
 
 **Opción B: desde MySQL Workbench**
 
-1. Abrir el archivo `database/schema.sql` y ejecutarlo con el botón del rayo ⚡.
-2. Abrir el archivo `database/seeds.sql` y ejecutarlo de la misma forma.
+1. Abrir el archivo `database/schema.sql` y ejecutarlo con el botón del rayo
+2. Abrir el archivo `database/seeds.sql` y ejecutarlo de la misma forma
 
 > **Nota:** si la base de datos ya existía y se quiere instalar de nuevo desde cero, primero se debe ejecutar:
 > ```sql
 > DROP DATABASE IF EXISTS vivienda_perfecta_db;
 > ```
+
+
+### 3. Configurar y ejecutar el backend
+
+Entrar a la carpeta del backend e instalar las dependencias:
+
+```bash
+cd backend
+npm install
+```
+
+Crear el archivo `.env` copiando la plantilla:
+
+```bash
+cp .env.example .env
+```
+
+> En Windows (CMD) se usa: `copy .env.example .env`
+
+Abrir el archivo `.env` y completar los datos:
+
+```env
+PORT=3001
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=tu_contraseña_de_mysql
+DB_NAME=vivienda_perfecta_db
+JWT_SECRET=una_clave_secreta_larga
+```
+
+| Variable | Descripción |
+|---|---|
+| `PORT` | Puerto donde corre el backend |
+| `DB_HOST` | Dirección del servidor MySQL |
+| `DB_USER` | Usuario de MySQL |
+| `DB_PASSWORD` | Contraseña de MySQL |
+| `DB_NAME` | Nombre de la base de datos |
+| `JWT_SECRET` | Clave para firmar los tokens de sesión (obligatoria, sin ella el login no funciona) |
+
+Iniciar el servidor:
+
+```bash
+npm run dev
+```
+
+Si todo está bien, en la consola aparece:
+
+```
+Servidor corriendo en http://localhost:3001
+Conexión exitosa a MySQL (vivienda_perfecta_db)
+```
+
+### 4. Ejecutar el frontend
+
+En **otra terminal** (sin cerrar la del backend):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abrir en el navegador: **http://localhost:5173**
+
+### 5. Crear un usuario e iniciar sesión
+
+Los datos de prueba no incluyen usuarios, así que hay que crear uno:
+
+1. En la pantalla de inicio de sesión, hacer clic en **Regístrate aquí**
+2. Escribir un usuario y una contraseña, y elegir el rol **Admin** para tener acceso a todas las funciones
+3. Iniciar sesión con ese usuario
+
+
