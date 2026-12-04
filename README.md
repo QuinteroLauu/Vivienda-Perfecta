@@ -182,3 +182,15 @@ Los datos de prueba no incluyen usuarios, así que hay que crear uno:
 3. Iniciar sesión con ese usuario
 
 
+## Roles y permisos
+
+| Acción | Usuario | Moderador | Admin |
+|---|:---:|:---:|:---:|
+| Ver el dashboard | Sí | Sí | Sí |
+| Ver la lista y el detalle de inmuebles | Sí | Sí | Sí |
+| Crear inmuebles | No | Sí | Sí |
+| Editar inmuebles | No | Sí | Sí |
+| Eliminar inmuebles | No | No | Sí |
+| Gestionar usuarios | No | No | Sí |
+
+
