@@ -30,3 +30,31 @@ Permite administrar los inmuebles (viviendas, locales comerciales y fincas) de l
 | Frontend | React, Vite, TailwindCSS, React Router, Axios, SweetAlert2, Lucide React, Recharts |
 | Backend | Node.js, Express, bcrypt, jsonwebtoken, mysql2, cors, dotenv |
 | Base de datos | MySQL 8 |
+
+
+## Estructura del proyecto
+
+```
+Vivienda-Perfecta/
+├── backend/
+│   ├── config/          
+│   ├── controllers/     
+│   ├── middleware/      
+│   ├── routes/          
+│   ├── .env.example     
+│   ├── server.js        
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/  
+│   │   ├── context/     
+│   │   ├── pages/       
+│   │   ├── services/    
+│   │   └── App.jsx      
+│   └── package.json
+├── database/
+│   ├── schema.sql       
+│   ├── seeds.sql        
+│   └── ER(Vivienda-Perfecta).png  
+└── README.md
+```
